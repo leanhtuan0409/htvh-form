@@ -19,7 +19,7 @@ iframe{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;border:0}
 // V50: nhúng form HTVH. Chỉ chuyển các tham số dưới đây, địa chỉ đích ghi cứng.
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbxetiuoeQBMfKFbXd9_AUE3fwrh712xhL1wbR16_3cyXpG-CsMIRp5lcfsuhgxEZbQ/exec';
-  var KEY = 'HTVH_PIN_TOKEN_V1', CHO_MS = 15000, TOI_DA = 3;
+  var KEY = 'HTVH_PIN_TOKEN_V1', CHO_MS = 20000, TOI_DA = 3;
   var q = new URLSearchParams(location.search), out = new URLSearchParams({ nhung: '1' });
   ['form', 'page', 'guide'].forEach(function (k) {
     var v = q.get(k);
@@ -38,7 +38,7 @@ iframe{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;border:0}
     hen = setTimeout(function () {
       if (lan < TOI_DA) return mo();
       chu.textContent = 'Chưa mở được form. Kiểm tra mạng rồi bấm Tải lại.'; lai.hidden = false;
-    }, CHO_MS);
+    }, CHO_MS * lan);
   }
   lai.onclick = function () { lan = 0; mo(); };
   // Chỉ nói chuyện với khung nằm trong chính form này, không với trang khác mở/nhúng trang này.
